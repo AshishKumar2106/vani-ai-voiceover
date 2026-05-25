@@ -1,0 +1,6 @@
+{
+  "name": "Hinglish AI Voiceover",
+  "description": "Convert English, Hindi, and mixed Hinglish text into warm, expressive AI-generated voiceovers with tone-control and translation features.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

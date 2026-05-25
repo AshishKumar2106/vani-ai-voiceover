@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+    
+    function isSignedIn() { 
+      return request.auth != null; 
+    }
+    
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    
+    // Validates a user profile document
+    function isValidUser(data, userId) {
+      return data.email is string && data.email.size() <= 256
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 128))
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 512))
+        && data.createdAt is timestamp;
+    }
+
+    // Validates a Dictionary Entry
+    function isValidDictionaryEntry(data, userId) {
+      return data.userId == userId
+        && data.originalWord is string && data.originalWord.size() >= 1 && data.originalWord.size() <= 100
+        && data.phoneticSub is string && data.phoneticSub.size() >= 1 && data.phoneticSub.size() <= 100
+        && (!('description' in data) || (data.description is string && data.description.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validates a Voiceover Item
+    function isValidVoiceoverItem(data, userId) {
+      return data.userId == userId
+        && data.originalText is string && data.originalText.size() <= 4000
+        && data.processedText is string && data.processedText.size() <= 4000
+        && data.audioUrl is string && data.audioUrl.size() <= 1000000 
+        && data.voice is string && data.voice.size() <= 50
+        && data.tone is string && data.tone.size() <= 50
+        && data.mode is string && data.mode.size() <= 50
+        && (!('speed' in data) || (data.speed is number))
+        && (!('pitch' in data) || (data.pitch is string))
+        && data.timestamp is timestamp;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data, userId);
+      allow update: if isOwner(userId) && isValidUser(request.resource.data, userId);
+      allow delete: if isOwner(userId);
+      
+      match /dictionary_entries/{entryId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(entryId) && isValidDictionaryEntry(request.resource.data, userId) && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(userId) && isValidId(entryId) && isValidDictionaryEntry(request.resource.data, userId) && request.resource.data.updatedAt == request.time && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId) && isValidId(entryId);
+      }
+      
+      match /voiceover_items/{itemId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(itemId) && isValidVoiceoverItem(request.resource.data, userId) && request.resource.data.timestamp == request.time;
+        allow update: if false; // Voiceover outputs are immutable historic records!
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+    }
+  }
+}

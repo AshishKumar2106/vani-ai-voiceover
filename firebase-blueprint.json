@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Public and private information for a registered user",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "description": "User's display name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User's email address"
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "User's avatar URL"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the profile was initialized"
+        }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "dictionary_entries": {
+      "title": "Phonetic Dictionary Entry",
+      "description": "A custom phonetic pronunciation override mapping a difficult word or brand name to a phonetic substitute",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique user ID who owns this dictionary substitution"
+        },
+        "originalWord": {
+          "type": "string",
+          "description": "The exact target word or brand name, e.g., 'bhaiya' or 'Google'"
+        },
+        "phoneticSub": {
+          "type": "string",
+          "description": "The phonetic replacement spelling used to force correct AI pronunciation"
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional notes or usage context for this substitution"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the entry was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the entry was last edited"
+        }
+      },
+      "required": ["userId", "originalWord", "phoneticSub", "createdAt", "updatedAt"]
+    },
+    "voiceover_items": {
+      "title": "Voiceover Item",
+      "description": "A saved voiceover generation including the audio, original script, and configurations",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique user ID who owns this voiceover generation"
+        },
+        "originalText": {
+          "type": "string",
+          "description": "The raw script text submitted by the user"
+        },
+        "processedText": {
+          "type": "string",
+          "description": "The final processed/translated script text fed into Gemini TTS"
+        },
+        "audioUrl": {
+          "type": "string",
+          "description": "The synthesized audio in base64 Data URL format"
+        },
+        "voice": {
+          "type": "string",
+          "description": "Name of the voice used"
+        },
+        "tone": {
+          "type": "string",
+          "description": "Name of the vocal tone/style applied"
+        },
+        "mode": {
+          "type": "string",
+          "description": "Translation mode applied to the text"
+        },
+        "speed": {
+          "type": "number",
+          "description": "Speed tempo rate used"
+        },
+        "pitch": {
+          "type": "string",
+          "description": "Vocal pitch register selected"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Vocal generation time"
+        }
+      },
+      "required": ["userId", "originalText", "processedText", "audioUrl", "voice", "tone", "mode", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "users",
+      "description": "Collection of user preferences and basic profile info"
+    },
+    "users/{userId}/dictionary_entries/{entryId}": {
+      "schema": "dictionary_entries",
+      "description": "User specific dictionary overrides"
+    },
+    "users/{userId}/voiceover_items/{itemId}": {
+      "schema": "voiceover_items",
+      "description": "User specific records of vocal rendering output files"
+    }
+  }
+}
