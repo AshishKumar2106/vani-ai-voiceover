@@ -1,8 +1,9 @@
 {
-  "apiKey": "AIzaSyPlaceholderKey-NotRealCredentials",
-  "authDomain": "hinglish-voiceover-placeholder.firebaseapp.com",
-  "projectId": "hinglish-voiceover-placeholder",
-  "storageBucket": "hinglish-voiceover-placeholder.appspot.com",
-  "messagingSenderId": "1234567890",
-  "appId": "1:1234567890:web:1234567890abcdef"
+  "apiKey": "AIzaSyCpaLVFn5NIpNsPMOrZDpW3t1ObLZV8UrM",
+  "authDomain": "vani-ai-92e6d.firebaseapp.com",
+  "projectId": "vani-ai-92e6d",
+  "storageBucket": "vani-ai-92e6d.firebasestorage.app",
+  "messagingSenderId": "326660417357",
+  "appId": "1:326660417357:web:f564d4c6f9f411379b7904",
+  "measurementId": "G-XRQHKCXN0Y"
 }
