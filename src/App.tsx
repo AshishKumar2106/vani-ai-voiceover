@@ -128,6 +128,10 @@ export default function App() {
 
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
       setIsAuthLoading(true);
+
+setTimeout(() => {
+  setIsAuthLoading(false);
+}, 2000);
       if (user) {
         setCurrentUser(user);
         syncUserProfile(user).catch((e) => console.warn("Sync Profile issue:", e));
