@@ -1,5 +1,5 @@
 {
-  "name": "react-example",
+  "name": "vani-ai-voiceover",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -32,5 +32,10 @@
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
     "vite": "^6.2.3"
+  },
+  "description": "Early-stage AI-assisted voiceover application built with React, TypeScript and Gemini.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AshishKumar2106/vani-ai-voiceover.git"
   }
 }
