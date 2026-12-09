@@ -1,20 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Vani AI Voiceover
 
-# Run and deploy your AI Studio app
+An early-stage AI-assisted voiceover application for creators, students and independent developers.
 
-This contains everything you need to run your app locally.
+## Technology
 
-View your app in AI Studio: https://ai.studio/apps/3f61660a-37eb-484b-aeab-71508041260d
+React, TypeScript, Vite, Express, Firebase and Google Gemini.
 
-## Run Locally
+## Getting started
 
-**Prerequisites:**  Node.js
+Prerequisites: Node.js and a Gemini API key.
 
+```bash
+npm install
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Set `GEMINI_API_KEY` in `.env.local`. Never commit API keys.
+
+```bash
+npm run dev
+```
+
+Use `npm run build` to build and `npm run lint` to check TypeScript.
+
+[View the app in AI Studio](https://ai.studio/apps/3f61660a-37eb-484b-aeab-71508041260d).
+
+## Roadmap
+
+Planned improvements include multilingual voiceover workflows, accessibility, testing, security and documentation. Adoption metrics have not been established.
+
+## Feedback
+
+Feedback and bug reports are welcome through GitHub Issues. Licensing terms have not yet been established.
