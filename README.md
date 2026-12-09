@@ -30,4 +30,4 @@ Planned improvements include multilingual voiceover workflows, accessibility, te
 
 ## Feedback
 
-Feedback and bug reports are welcome through GitHub Issues. Licensing terms have not yet been established.
+Feedback and bug reports are welcome through GitHub Issues. See [MIT License](LICENSE) and [contribution guidelines](CONTRIBUTING.md).
