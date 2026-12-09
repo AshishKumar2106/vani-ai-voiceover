@@ -37,5 +37,6 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AshishKumar2106/vani-ai-voiceover.git"
-  }
+  },
+  "license": "MIT"
 }
