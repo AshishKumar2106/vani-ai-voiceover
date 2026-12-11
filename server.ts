@@ -3,6 +3,7 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
+import { applyPronunciationDictionary } from "./pronunciation-dictionary";
 
 dotenv.config();
 
@@ -103,19 +104,7 @@ app.post("/api/generate-voiceover", async (req, res) => {
     }
 
     // Apply custom phonetic dictionary overrides if defined
-    if (dictionary && Array.isArray(dictionary)) {
-      for (const entry of dictionary) {
-        if (entry.originalWord && entry.phoneticSub) {
-          try {
-            const escaped = entry.originalWord.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-            const regex = new RegExp(`\\b${escaped}\\b`, 'gi');
-            processedText = processedText.replace(regex, entry.phoneticSub);
-          } catch (regErr) {
-            console.warn("Skipping dynamic regex error for dictionary entry:", entry, regErr);
-          }
-        }
-      }
-    }
+    processedText = applyPronunciationDictionary(processedText, dictionary);
 
     // Incorporate Voiceover Tone guidelines, Speed and Pitch instructions for custom generation synthesis
     let styleInstructions: string[] = [];
